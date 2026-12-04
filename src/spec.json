@@ -1,0 +1,504 @@
+{
+  "title": "Gestione delle richieste e del calendario palestra",
+  "description": "Sportello comunale per raccogliere richieste di utilizzo della palestra multidisciplinare, verificare le sovrapposizioni e predisporre convenzioni per allenamenti, gare ed eventi.",
+  "accent": "indigo",
+  "pages": [
+    {
+      "id": "richieste-palestra",
+      "title": "Richieste di utilizzo",
+      "description": "Richieste per basket, arrampicata, volley e arti marziali, con date e fasce orarie da coordinare.",
+      "metrics": [
+        {
+          "label": "Richieste ricevute",
+          "value": "8"
+        },
+        {
+          "label": "Da verificare",
+          "value": "3"
+        },
+        {
+          "label": "Senza sovrapposizioni",
+          "value": "5"
+        }
+      ],
+      "columns": [
+        "Richiedente",
+        "Attività",
+        "Data",
+        "Ora",
+        "Tipo uso",
+        "Stato",
+        "Palestra",
+        "Presentazione",
+        "Tariffa da pagare",
+        "Stato tariffa"
+      ],
+      "rows": [
+        [
+          "Lumo Basket",
+          "Basket",
+          "12/09/2026",
+          "17:00–19:00",
+          "Allenamento",
+          "Da verificare",
+          "Palestra comunale",
+          "2026-08-01",
+          "—",
+          "Non pagato"
+        ],
+        [
+          "Vela Verticale",
+          "Arrampicata",
+          "12/09/2026",
+          "18:00–20:00",
+          "Allenamento",
+          "Sovrapposizione",
+          "Palestra comunale",
+          "2026-08-03",
+          "—",
+          "Non pagato"
+        ],
+        [
+          "Nubi Volley",
+          "Volley",
+          "13/09/2026",
+          "16:00–18:00",
+          "Allenamento",
+          "Da verificare",
+          "Palestra comunale",
+          "2026-08-04",
+          "—",
+          "Non pagato"
+        ],
+        [
+          "Riva Arti Marziali",
+          "Arti marziali",
+          "13/09/2026",
+          "18:00–20:00",
+          "Allenamento",
+          "Confermata",
+          "Palestra comunale",
+          "2026-08-05",
+          "—",
+          "Pagato"
+        ],
+        [
+          "Lumo Basket",
+          "Basket",
+          "14/09/2026",
+          "19:00–21:00",
+          "Gara",
+          "Da verificare",
+          "Palestra comunale",
+          "2026-08-06",
+          "—",
+          "Non pagato"
+        ],
+        [
+          "Vela Verticale",
+          "Arrampicata",
+          "15/09/2026",
+          "17:00–19:00",
+          "Evento",
+          "Confermata",
+          "Palestra comunale",
+          "2026-08-07",
+          "—",
+          "Pagato"
+        ],
+        [
+          "Nubi Volley",
+          "Volley",
+          "16/09/2026",
+          "18:00–20:00",
+          "Allenamento",
+          "Confermata",
+          "Palestra comunale",
+          "2026-08-08",
+          "—",
+          "Pagato"
+        ],
+        [
+          "Riva Arti Marziali",
+          "Arti marziali",
+          "17/09/2026",
+          "19:00–21:00",
+          "Allenamento",
+          "Senza sovrapposizioni",
+          "Palestra comunale",
+          "2026-08-09",
+          "—",
+          "Non pagato"
+        ]
+      ],
+      "form": [
+        "Richiedente",
+        "Attività",
+        "Data",
+        "Ora",
+        "Tipo uso",
+        "Stato",
+        "Palestra",
+        "Presentazione",
+        "Tariffa da pagare",
+        "Stato tariffa"
+      ],
+      "behavior": {
+        "v": 1,
+        "rowRules": [
+          {
+            "column": 9,
+            "when": "equals",
+            "value": "Non pagato",
+            "tone": "warning",
+            "label": "Tariffa da saldare"
+          },
+          {
+            "column": 5,
+            "when": "equals",
+            "value": "Da verificare",
+            "tone": "red",
+            "label": "Da verificare"
+          },
+          {
+            "column": 5,
+            "when": "equals",
+            "value": "Accolta",
+            "tone": "success",
+            "label": "Utilizzo consentito"
+          },
+          {
+            "column": 5,
+            "when": "equals",
+            "value": "Non accolta",
+            "tone": "danger",
+            "label": "Non può allenarsi"
+          }
+        ],
+        "fields": [
+          {
+            "column": 7,
+            "validation": {
+              "kind": "date"
+            }
+          },
+          {
+            "column": 9,
+            "options": [
+              "Pagato",
+              "Non pagato"
+            ]
+          }
+        ],
+        "laneOrder": [
+          "Da verificare",
+          "Sovrapposizione",
+          "Senza sovrapposizioni",
+          "Confermata"
+        ]
+      },
+      "chartColumn": 5,
+      "view": "kanban",
+      "statusColumn": 5
+    },
+    {
+      "id": "calendario-palestra",
+      "title": "Calendario condiviso",
+      "description": "Riepilogo delle assegnazioni e delle fasce orarie per individuare conflitti tra attività.",
+      "metrics": [
+        {
+          "label": "Fasce occupate",
+          "value": "6"
+        },
+        {
+          "label": "Conflitti rilevati",
+          "value": "1"
+        },
+        {
+          "label": "Fasce libere",
+          "value": "4"
+        }
+      ],
+      "columns": [
+        "Data",
+        "Ora",
+        "Attività",
+        "Richiedente",
+        "Tipo uso",
+        "Esito verifica",
+        "Palestra"
+      ],
+      "rows": [
+        [
+          "12/09/2026",
+          "17:00–19:00",
+          "Basket",
+          "Lumo Basket",
+          "Allenamento",
+          "Assegnata",
+          "Palestra comunale"
+        ],
+        [
+          "12/09/2026",
+          "18:00–20:00",
+          "Arrampicata",
+          "Vela Verticale",
+          "Allenamento",
+          "Conflitto orario",
+          "Palestra comunale"
+        ],
+        [
+          "13/09/2026",
+          "16:00–18:00",
+          "Volley",
+          "Nubi Volley",
+          "Allenamento",
+          "In verifica",
+          "Palestra comunale"
+        ],
+        [
+          "13/09/2026",
+          "18:00–20:00",
+          "Arti marziali",
+          "Riva Arti Marziali",
+          "Allenamento",
+          "Assegnata",
+          "Palestra comunale"
+        ],
+        [
+          "14/09/2026",
+          "19:00–21:00",
+          "Basket",
+          "Lumo Basket",
+          "Gara",
+          "In verifica",
+          "Palestra comunale"
+        ],
+        [
+          "15/09/2026",
+          "17:00–19:00",
+          "Arrampicata",
+          "Vela Verticale",
+          "Evento",
+          "Assegnata",
+          "Palestra comunale"
+        ],
+        [
+          "16/09/2026",
+          "18:00–20:00",
+          "Volley",
+          "Nubi Volley",
+          "Allenamento",
+          "Assegnata",
+          "Palestra comunale"
+        ],
+        [
+          "17/09/2026",
+          "19:00–21:00",
+          "Arti marziali",
+          "Riva Arti Marziali",
+          "Allenamento",
+          "Assegnata",
+          "Palestra comunale"
+        ]
+      ],
+      "form": [
+        "Data",
+        "Ora",
+        "Attività",
+        "Richiedente",
+        "Tipo uso",
+        "Esito verifica"
+      ],
+      "behavior": {
+        "v": 1,
+        "rowRules": [
+          {
+            "column": 3,
+            "when": "equals",
+            "value": "Riva Arti Marziali",
+            "tone": "orange",
+            "label": "Riva Arti Marziali"
+          },
+          {
+            "column": 3,
+            "when": "equals",
+            "value": "Nubi Volley",
+            "tone": "green",
+            "label": "Nubi Volley"
+          },
+          {
+            "column": 3,
+            "when": "equals",
+            "value": "Vela Verticale",
+            "tone": "purple",
+            "label": "Vela Verticale"
+          },
+          {
+            "column": 3,
+            "when": "equals",
+            "value": "Lumo Basket",
+            "tone": "blue",
+            "label": "Lumo Basket"
+          },
+          {
+            "column": 5,
+            "when": "equals",
+            "value": "Assegnata",
+            "tone": "success",
+            "label": "Utilizzo consentito"
+          },
+          {
+            "column": 5,
+            "when": "equals",
+            "value": "Non assegnata",
+            "tone": "danger",
+            "label": "Utilizzo non consentito"
+          }
+        ]
+      }
+    },
+    {
+      "id": "convenzioni",
+      "title": "Convenzioni da predisporre",
+      "description": "Stato delle convenzioni tipo collegate alle richieste accolte e ai relativi periodi di utilizzo.",
+      "metrics": [
+        {
+          "label": "Da predisporre",
+          "value": "3"
+        },
+        {
+          "label": "In revisione",
+          "value": "2"
+        },
+        {
+          "label": "Pronte",
+          "value": "3"
+        }
+      ],
+      "columns": [
+        "Richiedente",
+        "Attività",
+        "Data",
+        "Periodo",
+        "Referente organizzazione",
+        "Stato convenzione"
+      ],
+      "rows": [
+        [
+          "Lumo Basket",
+          "Basket",
+          "12/09/2026",
+          "Settembre–dicembre",
+          "Vela Nodi",
+          "In revisione"
+        ],
+        [
+          "Vela Verticale",
+          "Arrampicata",
+          "15/09/2026",
+          "Settembre–novembre",
+          "Nubi Querce",
+          "Pronta"
+        ],
+        [
+          "Nubi Volley",
+          "Volley",
+          "16/09/2026",
+          "Settembre–dicembre",
+          "Lumo Rami",
+          "Da predisporre"
+        ],
+        [
+          "Riva Arti Marziali",
+          "Arti marziali",
+          "13/09/2026",
+          "Settembre–dicembre",
+          "Vela Sassi",
+          "Pronta"
+        ],
+        [
+          "Lumo Basket",
+          "Basket",
+          "14/09/2026",
+          "Settembre",
+          "Nubi Querce",
+          "Da predisporre"
+        ],
+        [
+          "Vela Verticale",
+          "Arrampicata",
+          "18/09/2026",
+          "Settembre–ottobre",
+          "Lumo Rami",
+          "In revisione"
+        ],
+        [
+          "Nubi Volley",
+          "Volley",
+          "20/09/2026",
+          "Settembre–novembre",
+          "Vela Nodi",
+          "Pronta"
+        ],
+        [
+          "Riva Arti Marziali",
+          "Arti marziali",
+          "22/09/2026",
+          "Settembre–dicembre",
+          "Nubi Sassi",
+          "Da predisporre"
+        ]
+      ],
+      "form": [
+        "Richiedente",
+        "Attività",
+        "Data",
+        "Periodo",
+        "Referente organizzazione",
+        "Stato convenzione"
+      ]
+    }
+  ],
+  "layout": "agenda",
+  "theme": {
+    "palette": "prugna",
+    "fonts": "editoriale"
+  },
+  "colors": {
+    "title": "blue"
+  },
+  "custom": [
+    {
+      "name": "PrecedenzePalestra",
+      "title": "Precedenze e comunicazioni",
+      "description": "Verifica gli intervalli sovrapposti e prepara le comunicazioni di mancata assegnazione.",
+      "role": "section",
+      "pageId": "richieste-palestra",
+      "position": "top"
+    },
+    {
+      "name": "DocumentiRichiesta",
+      "title": "Documenti e calcolo tariffa",
+      "description": "Calcola la tariffa della singola richiesta e prepara bozze consultabili e modificabili.",
+      "role": "cell",
+      "pageId": "richieste-palestra",
+      "column": "Richiedente"
+    },
+    {
+      "name": "LegendaSquadre",
+      "title": "Colori delle squadre",
+      "description": "Legenda dei colori delle squadre, coerente con le regole della colonna Richiedente.",
+      "role": "section",
+      "pageId": "calendario-palestra",
+      "position": "top"
+    },
+    {
+      "name": "TortaTipiUso",
+      "title": "Distribuzione degli utilizzi e degli stati",
+      "description": "Diagramma aggiornato dalla tabella: per Stato nelle richieste e per Tipo uso nel calendario.",
+      "role": "section",
+      "position": "top"
+    }
+  ]
+}
